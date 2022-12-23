@@ -2,6 +2,30 @@
 
 The following instructions assume that you have created the launch agent file at `/path/to/gridlet.plist`
 
+## Install dependencies
+
+Install [direnv](https://direnv.net/).
+
+Install [nvm](https://github.com/nvm-sh/nvm).
+
+Install NodeJS via `nvm`. Do this from the repository clone, as it will read the `.nvmrc` file there.
+
+```
+nvm install
+```
+
+Install JavaScript dependencies
+
+```
+npm i
+```
+
+Install the package itself
+
+```
+npm link .
+```
+
 ## Install the agent
 
 ```console
