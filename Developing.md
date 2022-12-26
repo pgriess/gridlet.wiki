@@ -1,3 +1,5 @@
+# Debugging
+
 ## Debugging with Charles
 
 Set up Charles in Reverse Proxy mode (Proxy -> Reverse Proxies) and add a mapping to `enlighten.enphaseenergy.com:443`.
