@@ -1,3 +1,17 @@
+# Running
+
+```
+gridlet --help
+usage: gridlet [-h] [-u <username>] [-p <password>]
+
+The command line interface to Gridlet.
+
+optional arguments:
+  -h, --help     show this help message and exit
+  -u <username>  Enphase username
+  -p <password>  Enphase password
+```
+
 # Debugging
 
 ## Debugging with Charles
