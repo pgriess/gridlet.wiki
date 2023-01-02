@@ -31,6 +31,8 @@ See [Creating Lambda container images](https://docs.aws.amazon.com/lambda/latest
 > In the following commands, replace 123456789012 with your AWS account ID and set the region value to the region where you want to create the Amazon ECR repository.
 
 ```console
+aws ecr get-login-password --region us-east-1 | \
+  docker login --username AWS --password-stdin 726825783472.dkr.ecr.us-east-1.amazonaws.com    
 docker tag gridlet_lambda:latest 726825783472.dkr.ecr.us-east-1.amazonaws.com/gridlet:latest
 docker push 726825783472.dkr.ecr.us-east-1.amazonaws.com/gridlet:latest
 ```
