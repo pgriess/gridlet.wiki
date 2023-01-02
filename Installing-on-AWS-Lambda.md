@@ -28,5 +28,3 @@ curl -vs 'http://localhost:9090/2015-03-31/functions/function/invocations' -d {}
 See [Creating Lambda container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html).
 
 > In the following commands, replace 123456789012 with your AWS account ID and set the region value to the region where you want to create the Amazon ECR repository.
-
-The registry to use is `726825783472.dkr.ecr.us-east-1.amazonaws.com`.
