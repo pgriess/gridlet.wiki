@@ -1,3 +1,5 @@
+# Build the Docker container
+
 Build a Docker conatainer as follows, passing the `ENPHASE_USERNAME` and `ENPHASE_PASSWORD` Docker arguments on the commandline.
 
 ```console
