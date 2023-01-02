@@ -1,14 +1,27 @@
-# Build the Docker container
+# Build Docker image
 
 Build a Docker conatainer as follows, passing the `ENPHASE_USERNAME` and `ENPHASE_PASSWORD` Docker arguments on the commandline.
 
 ```console
 docker image build \
-  --tag gridlet_local:latest \
+  --tag gridlet_lambda:latest \
   --build-arg ENPHASE_USERNAME=$ENPHASE_USERNAME \
   --build-arg=ENPHASE_PASSWORD=$ENPHASE_PASSWORD \
-  -f docker/local/Dockerfile \
+  -f docker/aws/Dockerfile \
   .
 ```
 
 Note that we're overriding the `Dockerfile` so that we can have the root of the directory as our context.
+
+# Run Docker container locally
+
+```console
+docker container create --name gridlet_lambda -p 9090:8080 gridlet_lambda:latest
+docker container start gridlet_lambda 
+```
+
+You can now interact with this
+
+```console
+curl -vs 'http://localhost:9090/2015-03-31/functions/function/invocations' -d {}
+```
