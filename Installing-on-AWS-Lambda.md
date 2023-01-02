@@ -35,6 +35,8 @@ aws ecr get-login-password --region us-east-1 | \
   docker login --username AWS --password-stdin 726825783472.dkr.ecr.us-east-1.amazonaws.com    
 docker tag gridlet_lambda:latest 726825783472.dkr.ecr.us-east-1.amazonaws.com/gridlet:latest
 docker push 726825783472.dkr.ecr.us-east-1.amazonaws.com/gridlet:latest
+aws lambda update-function-code --function-name=Gridlet \
+  --image-uri=726825783472.dkr.ecr.us-east-1.amazonaws.com/gridlet:latest
 ```
 
 ## Schedule container executions
