@@ -41,3 +41,6 @@ aws lambda update-function-code --function-name=Gridlet \
 
 ## Schedule container executions
 Use a [scheduled CloudWatch event](https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html) to trigger the lambda periodically.
+
+## Disabling execution
+Execution can be disabled using the [AWS Lambda Console](https://us-east-1.console.aws.amazon.com/lambda/home) to throttle execution. It can be re-enabled by removing the throttle. Do this by setting concurrency back to unlimited.
