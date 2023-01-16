@@ -2,6 +2,31 @@
 
 This is implemented in JavaScript by APIs that have browser-native equivalents (e.g. we use a polyfill to provide `DOMParser` to Node). The idea is that it should be possible to run this as a PWA. Does this actually matter? Probably not, but it's a fun thought experiment.
 
+# Install pre-requisites
+
+Install [direnv](https://direnv.net/).
+
+Install [nvm](https://github.com/nvm-sh/nvm).
+
+Install NodeJS via `nvm`. Do this from the repository clone, as it will read the `.nvmrc` file there.
+
+```
+nvm install
+```
+
+Install JavaScript dependencies
+
+```
+npm i
+```
+
+Install the package itself
+
+```
+npm link .
+```
+
+
 # Running
 
 ```
@@ -18,7 +43,13 @@ optional arguments:
                         Enphase password
   --enphase_user <user>
                         Enphase user name
+
+To facilitate ease of debugging (e.g. using an IDE), all options are configurable using
+environment variables. See the source code for definitions of what these are and the format
+that their values should be in.
 ```
+
+You may want to set `$ENPHASE_USER` and `$ENPHASE_PASSWORD` rather than specifying them as CLI arguments every invocation. The `.envrc.local` file is read by `direnv` for exactly this purpose.
 
 # Debugging
 
