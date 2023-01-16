@@ -5,15 +5,19 @@ This is implemented in JavaScript by APIs that have browser-native equivalents (
 # Running
 
 ```
-gridlet --help
-usage: gridlet [-h] [-u <username>] [-p <password>]
+usage: cli.js [-h] [-n] [-q] [-v] [--enphase_password <password>] [--enphase_user <user>]
 
 The command line interface to Gridlet.
 
 optional arguments:
-  -h, --help     show this help message and exit
-  -u <username>  Enphase username
-  -p <password>  Enphase password
+  -h, --help            show this help message and exit
+  -n                    dry-run only; do not take any action
+  -q                    silence all logging regardless of verbosity
+  -v                    increase logging verbosity; can be used multiple times
+  --enphase_password <password>
+                        Enphase password
+  --enphase_user <user>
+                        Enphase user name
 ```
 
 # Debugging
