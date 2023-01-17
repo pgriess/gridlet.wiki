@@ -2,19 +2,21 @@
 Build a Docker conatainer as follows, passing the `ENPHASE_USERNAME` and `ENPHASE_PASSWORD` Docker arguments on the commandline.
 
 ```console
-docker image build \
-  --tag gridlet_lambda:latest \
-  --build-arg ENPHASE_USERNAME=$ENPHASE_USERNAME \
-  --build-arg=ENPHASE_PASSWORD=$ENPHASE_PASSWORD \
-  -f docker/aws/Dockerfile \
-  .
+docker image build --tag gridlet_lambda:latest -f docker/lambda/Dockerfile .
 ```
 
 Note that we're overriding the `Dockerfile` so that we can have the root of the directory as our context.
 
 # Run Docker container locally
 ```console
-docker container create --name gridlet_lambda -p 9090:8080 gridlet_lambda:latest
+docker container create \
+    --name gridlet_lambda \
+    -p 9090:8080 \
+    -e GRIDLET_ENPHASE_USER=<user> \
+    -e GRIDLET_ENPHASE_PASSWORD=<password> \
+    -e GRIDLET_TOMORROW_API_KEY=<key> \
+    -e GRIDLET_TOMORROW_LOCATION=123.456,123.456 \
+    gridlet_lambda:latest
 docker container start gridlet_lambda
 ```
 
