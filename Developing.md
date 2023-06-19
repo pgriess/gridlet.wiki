@@ -29,8 +29,10 @@ npm link .
 
 # Running
 
+Assuming you have run `npm link .` above and have `node_modules/.bin` in your `$PATH`, the `gridlet` executable should be available to you.
+
 ```
-usage: cli.js [-h] [-n] [-q] [-v] [--enphase_password <password>] [--enphase_user <user>]
+usage: gridlet [-h] [-n] [-q] [-v] [--enphase_password <password>] [--enphase_user <user>]
 
 The command line interface to Gridlet.
 
