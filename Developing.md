@@ -70,3 +70,9 @@ Run with the `NODE_TLS_REJECT_UNAUTHORIZED=0` environment variable set, which wi
 Unit tests can be run using `npm test`.
 
 Tests can also be run (and debugged!) from VS Code using the "Mocha tests" launch target.
+
+## Integration tests
+
+Integration tests run as part of unit tests via `npm test`.
+
+There is only one such test now, but it runs all of the engine code by building out fake a Enphase service for it to talk to, which runs in a Docker container. See test set up and tear down for how this is managed.
