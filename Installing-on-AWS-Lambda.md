@@ -12,10 +12,10 @@ Note that we're overriding the `Dockerfile` so that we can have the root of the 
 docker container create \
     --name gridlet_lambda \
     -p 9090:8080 \
-    -e GRIDLET_ENPHASE_USER=<user> \
-    -e GRIDLET_ENPHASE_PASSWORD=<password> \
-    -e GRIDLET_TOMORROW_API_KEY=<key> \
-    -e GRIDLET_TOMORROW_LOCATION=123.456,123.456 \
+    -e GRIDLET_ENPHASE_USER \
+    -e GRIDLET_ENPHASE_PASSWORD \
+    -e GRIDLET_TOMORROW_API_KEY \
+    -e GRIDLET_TOMORROW_LOCATION \
     gridlet_lambda:latest
 docker container start gridlet_lambda
 ```
