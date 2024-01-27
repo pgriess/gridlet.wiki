@@ -51,7 +51,7 @@ environment variables. See the source code for definitions of what these are and
 that their values should be in.
 ```
 
-You may want to set `$ENPHASE_USER` and `$ENPHASE_PASSWORD` rather than specifying them as CLI arguments every invocation. The `.envrc.local` file is read by `direnv` for exactly this purpose.
+You may want to set the `GRIDLET_ENPHASE_USER` and `GRIDLET_ENPHASE_PASSWORD` environment variables rather than specifying them as CLI arguments every invocation. The `.envrc.local` file is read by `direnv` for exactly this purpose.
 
 # Debugging
 
@@ -59,9 +59,11 @@ You may want to set `$ENPHASE_USER` and `$ENPHASE_PASSWORD` rather than specifyi
 
 Set up Charles in Reverse Proxy mode (Proxy -> Reverse Proxies) and add a mapping to `enlighten.enphaseenergy.com:443`.
 
-Override `ENPHASE_BASE_URL` in `enphase.js` to the Charles URL, e.g. https://localhost:54532
+Set the `GRIDLET_ENPHASE_BASE_URL` environment variable to the Charles URL, e.g. https://localhost:54532
 
 Run with the `NODE_TLS_REJECT_UNAUTHORIZED=0` environment variable set, which will disable TLS validation
+
+Note that if you want to use Charles to debug the Enphase login flow in a real browser, you will need to disable HSTS. Instructions for doing this in various browsers can be found [here](https://appuals.com/how-to-clear-or-disable-hsts-for-chrome-firefox-and-internet-explorer/).
 
 # Testing
 
